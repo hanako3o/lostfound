@@ -1,11 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Baloo+2:wght@500;600;700;800&display=swap');
 
 :root {
-  /* 溫暖主色系 — 赤陶橘 */
-  --primary: #E07856;
-  --primary-dark: #C75D3D;
-  --primary-soft: #FBEAE3;
-  --primary-softer: #FDF4F0;
+  /* 主色系 — logo 深藍 */
+  --primary: #175190;
+  --primary-dark: #103E70;
+  --primary-soft: #DEEAF6;
+  --primary-softer: #F0F6FC;
 
   /* 療癒綠（拾獲）*/
   --green: #5B9279;
@@ -42,10 +42,10 @@
   --radius-xl: 28px;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 2px 8px rgba(120,90,60,0.06);
-  --shadow: 0 6px 20px rgba(120,90,60,0.08), 0 2px 6px rgba(120,90,60,0.04);
-  --shadow-md: 0 10px 30px rgba(120,90,60,0.10), 0 4px 10px rgba(120,90,60,0.05);
-  --shadow-lg: 0 20px 45px rgba(120,90,60,0.13), 0 8px 16px rgba(120,90,60,0.06);
+  --shadow-sm: 0 2px 8px rgba(60,80,120,0.07);
+  --shadow: 0 6px 20px rgba(60,80,120,0.09), 0 2px 6px rgba(60,80,120,0.05);
+  --shadow-md: 0 10px 30px rgba(60,80,120,0.11), 0 4px 10px rgba(60,80,120,0.06);
+  --shadow-lg: 0 20px 45px rgba(60,80,120,0.14), 0 8px 16px rgba(60,80,120,0.07);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -54,7 +54,7 @@ body {
   font-family: var(--font-main);
   background: var(--cream);
   background-image:
-    radial-gradient(circle at 12% 18%, rgba(224,120,86,0.05) 0%, transparent 38%),
+    radial-gradient(circle at 12% 18%, rgba(23,81,144,0.05) 0%, transparent 38%),
     radial-gradient(circle at 88% 12%, rgba(91,146,121,0.05) 0%, transparent 40%);
   background-attachment: fixed;
   color: var(--ink-800);
@@ -92,11 +92,12 @@ a:hover { color: var(--primary); }
   letter-spacing: -0.3px;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
   white-space: nowrap;
 }
 
-.navbar-brand span { color: var(--ink-800); }
+.navbar-logo { height: 40px; width: auto; display: block; }
+.navbar-brand-text-logo { height: 26px; width: auto; display: block; }
 
 /* 漢堡按鈕：桌機隱藏 */
 .navbar-toggle {
@@ -148,7 +149,7 @@ a:hover { color: var(--primary); }
   font-weight: 700;
   font-size: 0.9rem;
   font-family: var(--font-display);
-  box-shadow: 0 2px 8px rgba(224,120,86,0.3);
+  box-shadow: 0 2px 8px rgba(23,81,144,0.3);
 }
 
 /* ── Banner ── */
@@ -156,11 +157,33 @@ a:hover { color: var(--primary); }
   position: relative;
   background:
     radial-gradient(circle at 20% 30%, rgba(255,255,255,0.18) 0%, transparent 50%),
-    linear-gradient(135deg, #E89070 0%, #E07856 45%, #D5654A 100%);
+    linear-gradient(135deg, #2E6BAE 0%, #175190 45%, #103E70 100%);
   color: #fff;
   padding: 3.5rem 1.5rem 3.75rem;
   text-align: center;
   overflow: hidden;
+}
+
+.banner-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  margin: 0 auto 1.5rem;
+}
+
+.banner-logo-icon {
+  height: 80px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 6px 16px rgba(16,62,112,0.35));
+}
+
+.banner-logo-text {
+  height: 52px;
+  width: auto;
+  display: block;
+  filter: brightness(0) invert(1) drop-shadow(0 4px 10px rgba(16,62,112,0.25));
 }
 
 .banner::before {
@@ -186,7 +209,7 @@ a:hover { color: var(--primary); }
   font-weight: 800;
   margin-bottom: 0.6rem;
   position: relative;
-  text-shadow: 0 2px 12px rgba(150,60,40,0.2);
+  text-shadow: 0 2px 12px rgba(16,62,112,0.2);
 }
 
 .banner p {
@@ -227,8 +250,8 @@ a:hover { color: var(--primary); }
 .btn:hover { text-decoration: none; transform: translateY(-2px); }
 .btn:active { transform: translateY(0) scale(0.98); }
 
-.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 14px rgba(224,120,86,0.35); }
-.btn-primary:hover { background: var(--primary-dark); color: #fff; box-shadow: 0 6px 20px rgba(224,120,86,0.45); }
+.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 14px rgba(23,81,144,0.35); }
+.btn-primary:hover { background: var(--primary-dark); color: #fff; box-shadow: 0 6px 20px rgba(23,81,144,0.45); }
 
 .btn-secondary { background: var(--cream-card); color: var(--ink-700); border-color: var(--sand-200); }
 .btn-secondary:hover { background: var(--sand-50); color: var(--ink-900); border-color: var(--sand-300); }
@@ -242,7 +265,7 @@ a:hover { color: var(--primary); }
 .btn-outline { background: rgba(255,255,255,0.18); color: #fff; border-color: rgba(255,255,255,0.7); backdrop-filter: blur(4px); }
 .btn-outline:hover { background: rgba(255,255,255,0.3); color: #fff; }
 
-.btn-white { background: #fff; color: var(--primary-dark); box-shadow: 0 4px 14px rgba(150,60,40,0.2); }
+.btn-white { background: #fff; color: var(--primary-dark); box-shadow: 0 4px 14px rgba(16,62,112,0.2); }
 .btn-white:hover { background: var(--primary-softer); color: var(--primary-dark); }
 
 .btn-sm { padding: 0.4rem 0.95rem; font-size: 0.82rem; }
@@ -614,7 +637,7 @@ textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
   background: var(--primary); color: #fff;
   display: flex; align-items: center; justify-content: center;
   font-family: var(--font-display); font-weight: 800; font-size: 1.6rem;
-  box-shadow: 0 4px 14px rgba(224,120,86,0.3); flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(23,81,144,0.3); flex-shrink: 0;
 }
 
 /* ── 對話列表項 ── */

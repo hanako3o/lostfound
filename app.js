@@ -231,7 +231,10 @@ function renderNavbar(activePage) {
   }
 
   navbar.innerHTML = `
-    <a class="navbar-brand" href="index.html">🔍 <span>校園</span>失物招領</a>
+    <a class="navbar-brand" href="index.html">
+      <img src="logo-icon.png" alt="找找" class="navbar-logo">
+      <img src="logo-text.png" alt="找找" class="navbar-brand-text-logo">
+    </a>
     <button class="navbar-toggle" id="navbar-toggle" aria-label="選單" onclick="toggleNavMenu()">☰</button>
     <div class="navbar-links" id="navbar-links">
       ${links}
