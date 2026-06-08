@@ -93,9 +93,22 @@ a:hover { color: var(--primary); }
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  white-space: nowrap;
 }
 
 .navbar-brand span { color: var(--ink-800); }
+
+/* 漢堡按鈕：桌機隱藏 */
+.navbar-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: var(--ink-700);
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  line-height: 1;
+}
 
 .navbar-links { display: flex; align-items: center; gap: 0.4rem; }
 
@@ -110,6 +123,7 @@ a:hover { color: var(--primary); }
   background: none;
   cursor: pointer;
   transition: all 0.18s;
+  white-space: nowrap;
 }
 
 .navbar-links a:hover, .navbar-links button:hover {
@@ -118,6 +132,9 @@ a:hover { color: var(--primary); }
 }
 
 .navbar-user { display: flex; align-items: center; gap: 0.55rem; font-size: 0.9rem; color: var(--ink-600); }
+
+/* 個人中心文字：桌機隱藏（只顯示頭像），手機顯示 */
+.nav-profile-text { display: none; }
 
 .avatar {
   width: 36px;
@@ -505,10 +522,55 @@ textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
 /* ── Responsive ── */
+@media (max-width: 720px) {
+  .navbar { padding: 0 1rem; position: relative; }
+  .navbar-brand { font-size: 1.15rem; }
+
+  /* 顯示漢堡按鈕 */
+  .navbar-toggle { display: block; }
+
+  /* 選單收合成下拉浮層 */
+  .navbar-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    background: var(--cream-card);
+    border-bottom: 1px solid var(--sand-100);
+    box-shadow: var(--shadow-md);
+    padding: 0.75rem 1rem 1rem;
+  }
+  .navbar-links.open { display: flex; }
+
+  .navbar-links a,
+  .navbar-links button {
+    width: 100%;
+    text-align: left;
+    padding: 0.7rem 0.85rem;
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+  }
+
+  /* 手機選單裡的按鈕展開為整列 */
+  .navbar-links .btn { width: 100%; justify-content: center; padding: 0.7rem; }
+
+  /* 使用者區塊在手機改為垂直排列 */
+  .navbar-user {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    width: 100%;
+  }
+  .navbar-user .avatar { display: none; }
+  .navbar-user .nav-profile { padding: 0.7rem 0.85rem !important; justify-content: flex-start; }
+  .nav-profile-text { display: inline; }
+}
+
 @media (max-width: 640px) {
-  .navbar { padding: 0 1rem; }
-  .navbar-brand { font-size: 1.1rem; }
-  .navbar-user span { display: none; }
   .banner h1 { font-size: 1.6rem; }
   .banner-actions { flex-direction: column; align-items: stretch; }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }

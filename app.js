@@ -216,8 +216,9 @@ function renderNavbar(activePage) {
       <div class="navbar-user">
         ${session.isAdmin ? '<a href="admin.html" style="color:var(--amber-dark);font-weight:700">後台</a>' : ''}
         <a href="add.html" class="btn btn-primary btn-sm">+ 新增</a>
-        <a href="profile.html" title="個人中心" style="display:flex;align-items:center;gap:0.4rem;padding:0;">
+        <a href="profile.html" title="個人中心" class="nav-profile" style="display:flex;align-items:center;gap:0.5rem;padding:0;">
           <div class="avatar">${initial}</div>
+          <span class="nav-profile-text">個人中心</span>
         </a>
         <button onclick="handleLogout()">登出</button>
       </div>
@@ -231,12 +232,26 @@ function renderNavbar(activePage) {
 
   navbar.innerHTML = `
     <a class="navbar-brand" href="index.html">🔍 <span>校園</span>失物招領</a>
-    <div class="navbar-links">
+    <button class="navbar-toggle" id="navbar-toggle" aria-label="選單" onclick="toggleNavMenu()">☰</button>
+    <div class="navbar-links" id="navbar-links">
       ${links}
       ${rightSection}
     </div>
   `;
 }
+
+function toggleNavMenu() {
+  const links = document.getElementById('navbar-links');
+  if (links) links.classList.toggle('open');
+}
+
+// 點選單外部自動收合
+document.addEventListener('click', function(e) {
+  const navbar = document.getElementById('navbar');
+  const links = document.getElementById('navbar-links');
+  if (!navbar || !links || !links.classList.contains('open')) return;
+  if (!navbar.contains(e.target)) links.classList.remove('open');
+});
 
 function handleLogout() {
   logoutUser();
